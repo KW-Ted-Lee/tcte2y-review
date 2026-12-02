@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>二技統測 國文英文複習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* VOICE  沉穩、像一位會陪你寫考古題的老師；不花俏，答題回饋清楚。
+   IDEA   統測的「答案卡」：選項是 2B 鉛筆塗滿的圓圈，模擬考有整張 50 格的答案卡。
+   PICTURE 首頁右側是一張正在作答的答案卡；作答時選項圓圈被塗黑、對錯以紅綠標示。
+   COLOUR / TYPE 沿用實驗室首頁：白練＋墨＋縹（淺色）、墨＋山吹（深色）；Noto Serif TC 標題、Noto Sans TC 內文。
+   LAYOUT  頂部導覽 → 視圖；題目卡單欄閱讀寬度 780px，手機全寬。 */
+:root{
+ --bg:#f5f4ef;--surface:#fdfdfb;--surface-2:#eef1f0;--ink:#23292e;--muted:#697378;--line:#dddcd4;
+ --accent:#1d6a8a;--accent-ink:#fff;--accent-soft:#e2edf1;--tech:#00939f;--amber:#c4482c;--ok:#3f7d5b;
+ --ok-soft:#e3f0e8;--bad-soft:#f8e4de;--pencil:#2b3035;
+ --font-display:"Noto Serif TC","Songti TC","PMingLiU",serif;
+ --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+ --font-mono:"JetBrains Mono",Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+ --bg:#141517;--surface:#1d1f22;--surface-2:#27292d;--ink:#edebe4;--muted:#a6a39a;--line:#34363a;
+ --accent:#f8b500;--accent-ink:#141517;--accent-soft:#3a2f12;--tech:#f8b500;--amber:#ef8566;--ok:#8cc7a0;
+ --ok-soft:#1f3328;--bad-soft:#3d2520;--pencil:#edebe4;color-scheme:dark}}
+:root[data-theme=dark]{
+ --bg:#141517;--surface:#1d1f22;--surface-2:#27292d;--ink:#edebe4;--muted:#a6a39a;--line:#34363a;
+ --accent:#f8b500;--accent-ink:#141517;--accent-soft:#3a2f12;--tech:#f8b500;--amber:#ef8566;--ok:#8cc7a0;
+ --ok-soft:#1f3328;--bad-soft:#3d2520;--pencil:#edebe4;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--font-body);overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);line-height:1.3;margin:0;text-wrap:balance}
+p{margin:0}a{color:var(--accent)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:20px}
+.read{max-width:820px;margin:0 auto}
+/* nav */
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap;padding-block:6px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo b{font-family:var(--font-display);font-size:18px;white-space:nowrap}
+.logo small{display:block;font-size:11px;color:var(--muted);line-height:1.2}
+.logo span{line-height:1.3}
+.mark{width:34px;height:34px;border-radius:8px;background:var(--accent);display:grid;place-items:center;flex:none}
+.mark i{width:12px;height:12px;border-radius:50%;background:var(--accent-ink);box-shadow:-8px 0 0 -2px color-mix(in srgb,var(--accent-ink) 40%,transparent),8px 0 0 -2px color-mix(in srgb,var(--accent-ink) 40%,transparent)}
+.links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.links a{flex:none;padding:6px 11px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:15px;white-space:nowrap}
+.links a:hover{background:var(--surface-2)}.links a.on{background:var(--accent-soft);color:var(--accent);font-weight:700}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;flex:none}
+@media(max-width:1180px){.links{order:3;width:100%;margin:0;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.icon-btn{margin-left:auto}}
+/* common */
+main{padding-block:28px 64px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer;text-decoration:none;color:var(--ink);font-weight:500;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.sm{min-height:34px;padding:4px 12px;font-size:14px;border-radius:8px}
+.btn.ghost{background:transparent}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}.small{font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:36px 0 14px}
+.sec-h h2{font-size:24px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.num{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.12}
+.hero .lead{font-size:17px;color:var(--muted);margin-top:14px;max-width:34em}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fact b{display:block;font-family:var(--font-display);font-size:26px;line-height:1.2;color:var(--accent)}
+.fact span{font-size:13px;color:var(--muted)}
+.card-sheet{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35);position:relative}
+.card-sheet::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;border-radius:16px 0 0 16px;background:repeating-linear-gradient(var(--ink) 0 6px,transparent 6px 18px);opacity:.75}
+.cs-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.cs-head b{font-family:var(--font-display);font-size:18px}
+.cs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+.cs-row{display:flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:13px}
+.cs-row em{font-style:normal;width:22px;text-align:right;color:var(--muted)}
+.bub{width:22px;height:15px;border-radius:50%;border:1.5px solid var(--muted);display:inline-grid;place-items:center;font-size:9px;color:var(--muted);flex:none}
+.bub.f{background:var(--pencil);border-color:var(--pencil);color:transparent}
+.count{display:flex;gap:16px;align-items:baseline;margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.count b{font-family:var(--font-display);font-size:34px;color:var(--amber);line-height:1}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.facts{grid-template-columns:1fr 1fr}.wrap{padding-inline:14px}}
+/* exam tiles */
+.tile{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.tile h3{font-size:20px}.tile .row{margin-top:auto}
+.subj{font-size:13px;font-weight:700;padding:1px 9px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+/* question card */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.q-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.q-no{font-family:var(--font-display);font-weight:700;font-size:18px}
+.q-top .sp{margin-left:auto;display:flex;gap:6px}
+.star{border:1px solid var(--line);background:transparent;border-radius:8px;width:36px;height:34px;cursor:pointer;font-size:17px;line-height:1;color:var(--muted)}
+.star.on{color:#d99a00;border-color:#d99a00}
+.stem p+p{margin-top:6px}
+.stem u,.passage u{text-decoration-thickness:1.5px;text-underline-offset:4px}
+.blank{display:inline-block;width:4.2em;border-bottom:1.5px solid currentColor;margin:0 .2em;vertical-align:baseline;height:1em}
+.cloze{display:inline-block;min-width:3.2em;text-align:center;border-bottom:1.5px solid currentColor;font-weight:700;color:var(--accent);margin:0 .15em;line-height:1.3}
+.qimg{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff;margin:6px 0}
+.lnk{background:none;border:0;padding:0;color:var(--accent);cursor:pointer;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:46px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;line-height:1.6}
+.opt:hover:not(:disabled){border-color:var(--accent)}
+.opt .b{width:30px;height:22px;border-radius:50%;border:1.6px solid var(--muted);display:grid;place-items:center;font:500 12px var(--font-mono);color:var(--muted);flex:none;margin-top:2px}
+.opt.pick .b{background:var(--pencil);border-color:var(--pencil);color:var(--surface)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}.opt.right .b{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--amber);background:var(--bad-soft)}.opt.wrong .b{background:var(--amber);border-color:var(--amber);color:#fff}
+.opt:disabled{cursor:default}
+.opts.inline{grid-template-columns:repeat(4,minmax(0,1fr))}
+.opts.inline .opt{justify-content:center}
+@media(min-width:640px){.opts.two{grid-template-columns:1fr 1fr}}
+.exp{margin-top:14px;border-left:4px solid var(--ok);background:var(--surface-2);border-radius:0 10px 10px 0;padding:12px 16px}
+.exp.bad{border-left-color:var(--amber)}
+.exp h4{margin:0 0 4px;font-size:15px}
+.exp .ans{font-family:var(--font-mono);font-weight:700;color:var(--ok)}
+.q-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.passage{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:22px 0 12px}
+.passage h3{font-size:17px;margin-bottom:8px;color:var(--accent);font-family:var(--font-body)}
+.passage p+p{margin-top:8px}
+.passage.lat p{line-height:1.85}
+.gexp{margin-top:10px;font-size:15px;background:var(--surface);border-radius:10px;padding:10px 14px;border:1px dashed var(--line)}
+details.pass summary{cursor:pointer;color:var(--accent);font-weight:500;font-size:15px}
+/* toolbar */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0 18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:7px 14px;cursor:pointer;min-height:40px}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.fchip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:5px 14px;cursor:pointer;min-height:36px}
+.fchip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent);font-weight:700}
+/* forms */
+.form{display:grid;gap:18px}
+.form label.t{font-weight:700;display:block;margin-bottom:6px}
+.checks{display:flex;gap:8px;flex-wrap:wrap}
+.checks label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg);cursor:pointer;min-height:40px}
+.checks input{width:18px;height:18px;accent-color:var(--accent)}
+input[type=search]{width:100%;font-size:16px;min-height:48px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+/* session / mock */
+.sbar{position:sticky;top:62px;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:-28px 0 18px;padding:10px 0}
+@media(max-width:1180px){.sbar{top:100px}}
+.sbar .row{justify-content:space-between}
+.timer{font:500 22px var(--font-mono);color:var(--accent)}.timer.low{color:var(--amber)}
+.sheet{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.sheet a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--muted);font:12px var(--font-mono);gap:2px;padding:4px 0;border-radius:6px}
+.sheet a .bub{width:24px;height:16px}
+.sheet a.ok .bub{background:var(--ok);border-color:var(--ok)}.sheet a.ng .bub{background:var(--amber);border-color:var(--amber)}
+@media(max-width:520px){.sheet{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score b{font-family:var(--font-display);font-size:64px;line-height:1;color:var(--accent)}
+.prog{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--accent)}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}
+table.t th{color:var(--muted);font-weight:500;white-space:nowrap}
+.empty{text-align:center;padding:40px 16px;color:var(--muted)}
+.dialog{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;z-index:50;padding:16px}
+.dialog .panel{max-width:420px;width:100%}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:13px;color:var(--muted)}
+footer p+p{margin-top:4px}
+@media(max-width:600px){table.t{font-size:13px}.q,.passage,.panel{padding:14px}.opts.inline{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* pathways */
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:18px}
+.rcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px;border-top:5px solid var(--accent)}
+.rcard.b{border-top-color:var(--tech)}.rcard.c{border-top-color:var(--amber)}.rcard.d{border-top-color:var(--ok)}
+.rcard h3{font-size:20px}
+.rcard dl{margin:4px 0 0;display:grid;grid-template-columns:4.6em 1fr;gap:4px 8px;font-size:15px}
+.rcard dt{color:var(--muted)}.rcard dd{margin:0}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.flow span{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:500}
+.flow span.hi{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.flow i{font-style:normal;color:var(--muted)}
+.tl{list-style:none;margin:16px 0 0;padding:0;border-left:3px solid var(--line)}
+.tl li{position:relative;padding:0 0 18px 22px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.tl b{display:block;font-family:var(--font-display);font-size:17px}
+.tl .when{font:500 14px var(--font-mono);color:var(--accent)}
+.chk{list-style:none;padding:0;margin:8px 0 0}
+.chk li{padding:6px 0 6px 30px;position:relative;border-bottom:1px dashed var(--line)}
+.chk li::before{content:"";position:absolute;left:4px;top:12px;width:14px;height:14px;border:2px solid var(--accent);border-radius:4px}
+.quiz{display:grid;gap:10px;margin-top:12px}
+.quiz button{text-align:left}
+.note{background:var(--accent-soft);border-radius:12px;padding:12px 16px;font-size:15px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+
+.cds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.cd{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;border-left:6px solid var(--accent)}
+.cd.opto{border-left-color:var(--amber)}
+.cd h3{font-size:19px}
+.cd .big{display:flex;align-items:baseline;gap:6px;margin-top:8px;flex-wrap:wrap}
+.cd .big b{font:700 clamp(40px,7vw,58px)/1 var(--font-display);color:var(--accent)}
+.cd.opto .big b{color:var(--amber)}
+.cd .hms{font:500 18px var(--font-mono);color:var(--muted);margin-left:6px}
+.cd p{font-size:14px;color:var(--muted);margin-top:6px}
+
+/* plan */
+.pl-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font:700 30px/1.2 var(--font-display);color:var(--accent)}
+.stat span{font-size:13px;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px}
+.day{text-align:center;font-size:12px;color:var(--muted)}
+.day .col{height:70px;background:var(--surface-2);border-radius:6px;display:flex;align-items:flex-end;overflow:hidden;margin-bottom:4px}
+.day .col i{display:block;width:100%;background:var(--accent);border-radius:6px 6px 0 0}
+.day.today{color:var(--ink);font-weight:700}
+.wk{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.wk>summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.wk>summary::-webkit-details-marker{display:none}
+.wk.now{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.wk .wt{font-weight:700}.wk .wd{font-size:13px;color:var(--muted)}
+.wk .wbar{flex:1 1 120px;min-width:100px}
+.wk .wbody{padding:4px 16px 14px;border-top:1px dashed var(--line)}
+.task{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.task input[type=checkbox]{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:none}
+.task .tx{flex:1}.task.done .tx{color:var(--muted);text-decoration:line-through}
+.task .tag{font-size:12px;padding:0 8px;border-radius:6px;background:var(--surface-2);margin-right:6px;white-space:nowrap}
+.task .tag.t{background:var(--accent-soft);color:var(--accent)}.task .tag.o{background:var(--bad-soft);color:var(--amber)}.task .tag.k{background:var(--ok-soft);color:var(--ok)}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow input{flex:1;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg);font-size:16px}
+.minbtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+
+/* my exams */
+.myx{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 18px 14px}
+.myx table{width:100%;border-collapse:collapse}
+.myx th,.myx td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.myx th{font-size:13px;color:var(--muted);font-weight:500}
+.myx tr.top td{background:var(--accent-soft)}
+.myx tr.top td:first-child{border-radius:10px 0 0 10px}.myx tr.top td:last-child{border-radius:0 10px 10px 0}
+.myx .nm{font-weight:700}.myx .pin{font-size:12px;color:var(--accent);font-weight:700;margin-right:6px;white-space:nowrap}
+.myx .left{font:700 17px var(--font-mono);white-space:nowrap}
+.myx .left.today{color:#fff;background:var(--amber);padding:2px 10px;border-radius:999px;font-family:var(--font-body)}
+.myx .left.soon{color:var(--amber)}
+.myx .tent{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:0 6px;color:var(--muted);margin-left:4px;white-space:nowrap}
+.myx .acts{white-space:nowrap;text-align:right}
+.xform{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin:12px 0 4px;padding:14px;background:var(--surface-2);border-radius:12px}
+.xform label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.xform input[type=text],.xform input[type=date],.xform input[type=time]{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--surface);font-size:16px;color:var(--ink)}
+.xform .xchk{flex-direction:row;align-items:center;gap:6px;grid-column:1/-1}
+@media(max-width:700px){.xform{grid-template-columns:1fr 1fr}.xform label:first-child{grid-column:1/-1}}
+@media(max-width:600px){.myx thead{display:none}.myx tr{display:grid;grid-template-columns:1fr auto;align-items:center;padding:10px 8px;border-bottom:1px solid var(--line)}.myx tr.top{background:var(--accent-soft);border-radius:10px}.myx tr.top td{background:none}.myx td{border:0;padding:2px 0}.myx td:first-child{grid-column:1/-1}.myx td:nth-child(2){font-size:14px;color:var(--muted)}.myx td:nth-child(3){text-align:right}.myx td.acts{grid-column:1/-1;text-align:left;padding-top:4px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+ <a class="logo" href="#home"><span class="mark"><i></i></span><span><b id="site-title">二技統測複習系統</b><small id="site-sub">國文．英文 歷屆試題</small></span></a>
+ <nav class="links" id="links">
+  <a href="#home" data-r="home">首頁</a><a href="#papers" data-r="papers">歷屆試卷</a><a href="#practice" data-r="practice">題型練習</a><a href="#mock" data-r="mock">模擬考</a><a href="#wrong" data-r="wrong">錯題本</a><a href="#stars" data-r="stars">收藏</a><a href="#search" data-r="search">搜尋</a><a href="#plan" data-r="plan">讀書計畫</a><a href="#pathways" data-r="pathways">升學管道</a><a href="#guide" data-r="guide">簡章重點</a>
+ </nav>
+ <button class="icon-btn" id="theme-btn" aria-label="切換深淺色">◐</button>
+</div></header>
+<main class="wrap" id="app"><p class="muted">題庫載入中…</p></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<div id="dlg"></div>
+<script src="data.js"></script>
+<script>
+(function(){
+/* ===== 可自行修改的設定（單位名稱、版權宣告、考試資訊） ===== */
+const CONFIG = {
+  siteTitle: "二技統測複習系統",
+  siteSub: "共同類．國文 英文 歷屆試題",
+  unit: "馬偕醫護管理專科學校 視光學科",
+  lab: "無邊界智慧教學實驗室",
+  copyright: "© 2026 無邊界智慧教學實驗室．教學使用",
+  source: "試題與公告答案：財團法人技專校院入學測驗中心基金會（108–115 學年度科技校院二年制統一入學測驗）。",
+  disclaimer: "詳解為教學輔助，若與官方公告有出入，以技專校院入學測驗中心公告為準。",
+  examYear: 116,
+  examDate: "2027-04-25T08:30:00+08:00",
+  examDateText: "116 年 4 月 25 日（星期日）",
+  regText: "115 年 11 月 30 日（一）9:00 起至 12 月 7 日（一）17:00 止",
+  scoreText: "116 年 5 月 13 日（四）14:00 公告成績、開放網路查分",
+  mockMinutes: 80,
+  // 驗光師考試（考選部 116 年考試期日計畫表，預定日期；以應考須知公告為準）
+  optoDate: "2027-07-31T00:00:00+08:00",
+  optoDateText: "116 年 7 月 31 日（六）",
+  optoRegText: "116 年 4 月 13 日（二）至 4 月 22 日（四）",
+  optoSubjects: ["眼球解剖生理學與倫理法規", "視覺光學", "視光學", "隱形眼鏡學與配鏡學", "低視力學"],
+  optoRegStart: "2027-04-13", optoRegEnd: "2027-04-22",
+  tcteScoreDate: "2027-05-13",
+  optoNote: "驗光人員考試預定 116/7/31–8/3 舉行，採電腦化測驗；驗光師每科 50 題、60 分鐘，共 5 科"
+};
+const D = window.EXAM_DATA;
+const $ = s => document.querySelector(s);
+const app = $("#app");
+if (!D) { app.innerHTML = '<p class="empty">找不到題庫資料（data.js），請確認 data.js 與 index.html 放在同一個資料夾。</p>'; return; }
+const EX = Object.fromEntries(D.exams.map(e => [e.id, e]));
+const QS = D.questions, QM = Object.fromEntries(QS.map(q => [q.id, q]));
+const GM = Object.fromEntries(D.groups.map(g => [g.id, g]));
+const L = ["A", "B", "C", "D"];
+const YRS = D.exams.map(e => e.year); const YMIN = Math.min(...YRS), YMAX = Math.max(...YRS);
+const TYPES = { "國文": ["單題", "題組閱讀"], "英文": ["字彙題", "對話題", "綜合測驗", "閱讀測驗"] };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const plain = s => String(s).replace(/<[^>]+>/g, "");
+document.title = CONFIG.siteTitle;
+$("#site-title").textContent = CONFIG.siteTitle; $("#site-sub").textContent = CONFIG.siteSub;
+$("#foot").innerHTML = `<p>${esc(CONFIG.unit)}．${esc(CONFIG.lab)}</p><p>${esc(CONFIG.source)}</p><p>${esc(CONFIG.disclaimer)}</p><p>${esc(CONFIG.copyright)}</p>`;
+
+/* ===== 儲存（只存在這台裝置的瀏覽器） ===== */
+const KEY = "tcte2y-review-v1";
+let S = { ans: {}, stars: {}, wrong: {}, mocks: [] };
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function record(q, pick, fromWrong) {
+  const ok = pick === q.ans;
+  const a = S.ans[q.id] || { n: 0, w: 0 };
+  a.n++; if (!ok) a.w++; a.last = pick; a.ok = ok; a.t = Date.now();
+  S.ans[q.id] = a;
+  if (!ok) S.wrong[q.id] = Date.now();
+  else if (fromWrong) delete S.wrong[q.id];
+  save();
+}
+
+/* ===== 主題（與實驗室首頁共用 lab-theme） ===== */
+const TK = "lab-theme";
+const applyTheme = t => { const r = document.documentElement; if (t === "light" || t === "dark") r.setAttribute("data-theme", t); else r.removeAttribute("data-theme"); };
+let theme = null; try { theme = localStorage.getItem(TK); } catch (e) {}
+if (theme === "light" || theme === "dark") applyTheme(theme);
+$("#theme-btn").addEventListener("click", () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const dark = cur ? cur === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const t = dark ? "light" : "dark"; applyTheme(t); try { localStorage.setItem(TK, t); } catch (e) {}
+});
+
+/* ===== 題目卡 ===== */
+const exLabel = id => `${EX[id].year} 年${EX[id].subj}`;
+function passageHTML(g, open = true) {
+  const lat = EX[g.ex].lang === "e";
+  const text = g.paras.map(p => `<p>${p}</p>`).join("");
+  const img = g.img.map(s => `<img class="qimg" loading="lazy" src="${s}" alt="${esc(g.head)} 原題圖">`).join("");
+  let body;
+  if (g.imgDefault) body = img + (text ? `<details class="pass"><summary>文字版</summary>${text}</details>` : "");
+  else body = text + (g.img.length ? `<details class="pass"><summary>看原題版面</summary>${img}</details>` : "");
+  const gx = g.gexp ? `<details class="pass" style="margin-top:8px"><summary>中文大意</summary><div class="gexp">${esc(g.gexp)}</div></details>` : "";
+  const inner = `<h3>${esc(g.head)}</h3>${body}${gx}`;
+  return open ? `<section class="passage${lat ? " lat" : ""}" id="${g.id}">${inner}</section>`
+              : `<section class="passage${lat ? " lat" : ""}"><details class="pass"><summary>${esc(g.head)}（點開閱讀題組文章）</summary>${body}${gx}</details></section>`;
+}
+/* mode: answer | reveal | mock | review */
+function cardHTML(q, o = {}) {
+  const mode = o.mode || "answer";
+  const pick = o.pick != null ? o.pick : null;
+  const done = mode === "review" || mode === "reveal" || (mode === "answer" && pick);
+  const stemText = q.stem.map(p => `<p>${p}</p>`).join("");
+  const img = q.img.map(s => `<img class="qimg" loading="lazy" src="${s}" alt="第 ${q.no} 題原題圖">`).join("");
+  let stem;
+  if (q.imgDefault) stem = img + (stemText ? `<details class="pass"><summary>文字版</summary>${stemText}</details>` : "");
+  else stem = stemText + (q.img.length ? `<details class="pass"><summary>看原題版面</summary>${img}</details>` : "");
+  const short = q.opts.every(x => plain(x).length <= 14);
+  const blankOpts = q.opts.every(x => !x);
+  const opts = q.opts.map((t, i) => {
+    const l = L[i]; let cls = "opt";
+    if (mode === "mock" && pick === l) cls += " pick";
+    if (done) { if (l === q.ans) cls += " right"; else if (pick === l) cls += " wrong"; }
+    else if (pick === l) cls += " pick";
+    const dis = done && mode !== "mock" ? "disabled" : "";
+    return `<button class="${cls}" data-q="${q.id}" data-l="${l}" ${dis}><span class="b">${l}</span>${t ? `<span>${t}</span>` : ""}</button>`;
+  }).join("");
+  const ocls = blankOpts ? "opts inline" : short ? "opts two" : "opts";
+  let exp = "";
+  if (done && mode !== "mock") {
+    const bad = pick && pick !== q.ans;
+    const head = pick ? (bad ? `你選 ${pick}，正確答案是 <span class="ans">${q.ans}</span>` : `答對了！正確答案 <span class="ans">${q.ans}</span>`) : `正確答案 <span class="ans">${q.ans}</span>`;
+    exp = `<div class="exp${bad ? " bad" : ""}"><h4>${head}</h4><div>${esc(q.exp)}</div></div>`;
+  }
+  const st = S.stars[q.id] ? "on" : "";
+  const rec = S.ans[q.id];
+  const hist = rec ? `<span class="chip" title="作答紀錄">做過 ${rec.n} 次${rec.w ? `・錯 ${rec.w}` : ""}</span>` : "";
+  const grp = o.showGroup && q.g ? passageHTML(GM[q.g], o.groupOpen) : "";
+  const act = mode === "answer" && !pick && o.allowReveal ? `<div class="q-act"><button class="btn sm ghost" data-reveal="${q.id}">直接看詳解</button></div>` : "";
+  return `${grp}<article class="q" id="q-${q.id}" data-title="${esc(o.title || "")}" data-tag="${esc(o.tag || "")}"><div class="q-top"><span class="q-no">${o.title || "第 " + q.no + " 題"}</span><span class="chip">${esc(q.type)}</span>${o.tag ? `<span class="chip">${esc(o.tag)}</span>` : ""}${hist}<span class="sp"><button class="star ${st}" data-star="${q.id}" aria-label="收藏">★</button></span></div><div class="stem">${stem}</div><div class="${ocls}">${opts}</div>${exp}${act}</article>`;
+}
+function replaceCard(q, o) {
+  const el = document.getElementById("q-" + q.id); if (!el) return;
+  const keep = { title: el.dataset.title || undefined, tag: el.dataset.tag || undefined };
+  const tmp = document.createElement("div"); tmp.innerHTML = cardHTML(q, Object.assign(keep, o, { showGroup: false }));
+  el.replaceWith(tmp.firstElementChild);
+}
+
+/* ===== 視圖 ===== */
+let view = { name: "" }; let timerId = null;
+const stats = subj => {
+  const qs = QS.filter(q => EX[q.ex].subj === subj); let done = 0, ok = 0;
+  qs.forEach(q => { const a = S.ans[q.id]; if (a) { done++; if (a.ok) ok++; } });
+  return { total: qs.length, done, ok, acc: done ? Math.round(ok / done * 100) : 0 };
+};
+const exStats = id => { const qs = QS.filter(q => q.ex === id); const d = qs.filter(q => S.ans[q.id]).length; return { d, n: qs.length }; };
+
+
+function cdHTML() {
+  return `<div class="cds">
+   <div class="cd"><h3>二技統測（${CONFIG.examYear} 學年度）</h3><div class="big"><b class="num" data-cd="${CONFIG.examDate}" data-part="d">--</b><span>天</span><span class="hms" data-cd="${CONFIG.examDate}" data-part="hms"></span></div><p>${esc(CONFIG.examDateText)}　8:30 國文、10:40 英文</p></div>
+   <div class="cd opto"><h3>驗光師考試（116 年專技高考）</h3><div class="big"><b class="num" data-cd="${CONFIG.optoDate}" data-part="d">--</b><span>天</span><span class="hms" data-cd="${CONFIG.optoDate}" data-part="hms"></span></div><p>預定 ${esc(CONFIG.optoDateText)}；報名 ${esc(CONFIG.optoRegText)}</p><p>${esc(CONFIG.optoNote)}。日期以考選部應考須知為準。</p></div>
+  </div>`;
+}
+function cdTick() {
+  const now = Date.now();
+  document.querySelectorAll("[data-cd]").forEach(el => {
+    const ms = Math.max(0, new Date(el.dataset.cd) - now);
+    if (el.dataset.part === "d") el.textContent = Math.floor(ms / 864e5);
+    else { const h = Math.floor(ms / 36e5) % 24, m = Math.floor(ms / 6e4) % 60, s = Math.floor(ms / 1e3) % 60; el.textContent = `${String(h).padStart(2, "0")} 時 ${String(m).padStart(2, "0")} 分 ${String(s).padStart(2, "0")} 秒`; }
+  });
+}
+setInterval(cdTick, 1000);
+
+/* --- 我的考試行事曆 --- */
+const XK = "tcte2y-myexams-v1";
+let XS = null;
+try { const raw = localStorage.getItem(XK); if (raw) XS = JSON.parse(raw); } catch (e) {}
+if (!Array.isArray(XS)) XS = [
+  { id: "x1", name: `二技統測（${CONFIG.examYear} 學年度）`, date: CONFIG.examDate.slice(0, 10), time: "08:30", tent: false },
+  { id: "x2", name: "驗光師國考", date: CONFIG.optoDate.slice(0, 10), time: "", tent: true }
+];
+const xsave = () => { try { localStorage.setItem(XK, JSON.stringify(XS)); } catch (e) {} };
+let xEdit = null, xFormOpen = false, xDel = null;
+const twToday = () => { const x = new Date(Date.now() + 8 * 36e5); return x.toISOString().slice(0, 10); };
+const dayDiff = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 864e5);
+function xDateText(x) {
+  const [y, m, d] = x.date.split("-").map(Number);
+  const wd = "日一二三四五六"[new Date(Date.UTC(y, m - 1, d)).getUTCDay()];
+  return `${y - 1911} 年 ${m} 月 ${d} 日（${wd}）${x.time ? " " + x.time : "，時間待填"}`;
+}
+function xLeft(n) {
+  if (n === 0) return `<span class="left today">今天考試</span>`;
+  if (n === 1) return `<span class="left soon">明天</span>`;
+  return `<span class="left ${n <= 7 ? "soon" : ""}">剩 ${n} 天</span>`;
+}
+function xDays(x) {
+  const today = twToday(); const cal = dayDiff(today, x.date);
+  if (cal <= 0) return cal; if (cal === 1) return 1;
+  const target = Date.parse(`${x.date}T${x.time || "00:00"}:00+08:00`);
+  return Math.max(2, Math.floor((target - Date.now()) / 864e5));
+}
+function xRow(x, top, past) {
+  const n = past ? dayDiff(twToday(), x.date) : xDays(x);
+  const acts = xDel === x.id
+    ? `<button class="btn sm" data-xdelok="${x.id}" style="border-color:var(--amber);color:var(--amber)">確定刪除</button> <button class="btn sm ghost" data-xdelno="1">取消</button>`
+    : `<button class="lnk" data-xedit="${x.id}">修改</button>　<button class="lnk" data-xdel="${x.id}">刪除</button>`;
+  return `<tr class="${top ? "top" : ""}"><td>${top ? `<span class="pin">最近一場</span>` : ""}<span class="nm">${esc(x.name)}</span>${x.tent ? `<span class="tent">暫定</span>` : ""}</td><td>${xDateText(x)}</td><td>${past ? `<span class="muted small">${-n} 天前</span>` : xLeft(n)}</td><td class="acts">${acts}</td></tr>`;
+}
+function xFormHTML() {
+  const x = xEdit ? XS.find(e => e.id === xEdit) : null;
+  return `<form class="xform" id="xform"><label>考試名稱<input type="text" name="name" required maxlength="40" placeholder="例如：視光學校內模考" value="${x ? esc(x.name) : ""}"></label><label>日期<input type="date" name="date" required value="${x ? x.date : ""}"></label><label>時間（選填）<input type="time" name="time" value="${x ? x.time : ""}"></label><div class="row"><button class="btn sm pri" type="submit">${x ? "儲存修改" : "加入"}</button><button class="btn sm ghost" type="button" data-xcancel="1">取消</button></div><label class="xchk"><input type="checkbox" name="tent" ${x && x.tent ? "checked" : ""}>日期暫定（官方還沒正式公告）</label><span class="small" id="xerr" style="color:var(--amber);grid-column:1/-1"></span></form>`;
+}
+function myExamsHTML() {
+  const today = twToday();
+  const list = XS.slice().sort((a, b) => (a.date + (a.time || "99")).localeCompare(b.date + (b.time || "99")));
+  const up = list.filter(x => x.date >= today), past = list.filter(x => x.date < today).reverse();
+  const rows = up.map((x, i) => xRow(x, i === 0, false)).join("");
+  const todayN = up.filter(x => x.date === today).length;
+  return `<div class="sec-h"><h2>我的考試行事曆</h2><button class="btn sm pri" data-xadd="1">＋新增考試</button></div>
+  ${todayN ? `<p class="note" style="margin-bottom:10px"><b>今天有 ${todayN} 場考試</b>，加油！記得帶證件和文具。</p>` : ""}
+  <div class="myx">${xFormOpen ? xFormHTML() : ""}
+   ${up.length ? `<table><thead><tr><th>我的考試</th><th>考試時間</th><th>距離考試</th><th></th></tr></thead><tbody>${rows}</tbody></table>` : `<p class="empty" style="padding:20px">還沒有即將到來的考試，按「＋新增考試」加入第一場。</p>`}
+   ${past.length ? `<details style="margin-top:10px"><summary class="small" style="cursor:pointer;color:var(--muted)">過去考試（${past.length}）</summary><table><tbody>${past.map(x => xRow(x, false, true)).join("")}</tbody></table></details>` : ""}
+  </div><p class="small muted" style="margin-top:6px">考試清單存在這台裝置的瀏覽器裡，換手機或電腦要重新加入。</p>`;
+}
+function vHome() {
+  const left = Math.max(0, Math.floor((new Date(CONFIG.examDate) - Date.now()) / 864e5));
+  const demo = ["C", "A", "D", "B", "B", "A", "D", "C", "A", "B"];
+  const sheet = demo.map((a, i) => `<div class="cs-row"><em>${i + 1}</em>${L.map(l => `<span class="bub${l === a && i < 7 ? " f" : ""}">${l}</span>`).join("")}</div>`).join("");
+  const sc = ["國文", "英文"].map(s => { const t = stats(s); return `<div class="tile"><div class="row"><span class="subj">${s}</span><span class="muted small">共 ${t.total} 題</span></div><h3>${s}　已做 <span class="num">${t.done}</span> 題</h3><div class="bar"><i style="width:${t.done / t.total * 100}%"></i></div><p class="small muted">正確率 <b class="num" style="color:var(--ink)">${t.done ? t.acc + "%" : "—"}</b>　錯題本 ${QS.filter(q => S.wrong[q.id] && EX[q.ex].subj === s).length} 題</p><div class="row"><a class="btn sm pri" href="#practice" data-subj="${s}">開始練習</a><a class="btn sm" href="#mock">模擬考</a></div></div>`; }).join("");
+  const tiles = D.exams.filter(e => e.year === YMAX || e.year === YMAX - 1).map(e => { const s = exStats(e.id); return `<div class="tile"><div class="row"><span class="subj">${e.subj}</span><span class="muted small">${e.n} 題．80 分鐘</span></div><h3>${e.year} 學年度 ${e.subj}</h3><div class="bar"><i style="width:${s.d / s.n * 100}%"></i></div><p class="small muted">已做 ${s.d}/${s.n}</p><div class="row"><a class="btn sm pri" href="#paper-${e.id}">逐題練習</a><a class="btn sm" href="#mock-${e.id}">模擬考</a></div></div>`; }).join("");
+  const mocks = S.mocks.slice(-5).reverse();
+  return `<section class="hero"><div><h1>國文、英文兩科，<br>把 ${QS.length} 題歷屆考古題做熟</h1><p class="lead">收錄 ${YMIN}–${YMAX} 學年度二技統測共同科目試題（共 ${D.exams.length} 份），每一題都有詳解。逐題練習、依題型抽題、80 分鐘模擬考，做錯的題目自動收進錯題本。</p>
+  <div class="facts"><div class="fact"><b class="num">${left}</b><span>天後統測（${CONFIG.examYear} 學年度）</span></div><div class="fact"><b>2 科</b><span>共同類考國文、英文</span></div><div class="fact"><b>50 題</b><span>每科單選，每題 2 分，不倒扣</span></div></div>
+  <div class="row" style="margin-top:22px"><a class="btn pri" href="#papers">從歷屆試卷開始</a><a class="btn" href="#plan">讀書計畫</a><a class="btn" href="#pathways">五專升學管道</a></div></div>
+  <div class="card-sheet" aria-hidden="true"><div class="cs-head"><b>答案卡　共同科目</b><span class="small muted">${CONFIG.examDateText}</span></div><div class="cs-grid">${sheet}</div><div class="count"><b class="num">08:30</b><span class="small">第 1 節 國文（80 分鐘）</span><b class="num">10:40</b><span class="small">第 2 節 英文</span></div></div></section>
+  ${myExamsHTML()}
+  <div class="sec-h"><h2>考試倒數</h2><span class="muted small">每秒更新</span></div>${cdHTML()}
+  <div class="sec-h"><h2>我的進度</h2><span class="muted small">紀錄只存在這台裝置的瀏覽器</span></div><div class="grid">${sc}</div>
+  ${mocks.length ? `<div class="sec-h"><h2>最近的模擬考</h2></div><div class="panel"><table class="t"><thead><tr><th>試卷</th><th>分數</th><th>用時</th><th>日期</th></tr></thead><tbody>${mocks.map(m => `<tr><td>${exLabel(m.ex)}</td><td class="num"><b>${m.score}</b></td><td class="num">${Math.floor(m.secs / 60)} 分</td><td class="num">${new Date(m.date).toLocaleDateString("zh-TW")}</td></tr>`).join("")}</tbody></table></div>` : ""}
+  <div class="sec-h"><h2>最新兩年試卷</h2><a href="#papers">全部 ${D.exams.length} 份 →</a></div><div class="grid">${tiles}</div>`;
+}
+function vPapers() {
+  const by = s => D.exams.filter(e => e.subj === s).map(e => { const t = exStats(e.id); return `<div class="tile"><h3>${e.year} 學年度 ${e.subj}</h3><div class="bar"><i style="width:${t.d / t.n * 100}%"></i></div><p class="small muted">已做 ${t.d}/${t.n}</p><div class="row"><a class="btn sm pri" href="#paper-${e.id}">逐題練習</a><a class="btn sm" href="#mock-${e.id}">模擬考</a></div></div>`; }).join("");
+  return `<h1 style="font-size:32px">歷屆試卷</h1><p class="muted" style="margin-top:6px">科技校院二年制統一入學測驗．共同科目。點選項即可看對錯與詳解。</p><div class="sec-h"><h2>國文</h2></div><div class="grid">${by("國文")}</div><div class="sec-h"><h2>英文</h2></div><div class="grid">${by("英文")}</div>`;
+}
+let paperMode = "answer", paperFilter = "全部";
+function vPaper(id) {
+  const e = EX[id]; if (!e) return vPapers();
+  const types = ["全部", ...TYPES[e.subj], "沒做過", "做錯過"];
+  let qs = QS.filter(q => q.ex === id);
+  if (paperFilter === "沒做過") qs = qs.filter(q => !S.ans[q.id]);
+  else if (paperFilter === "做錯過") qs = qs.filter(q => S.ans[q.id] && S.ans[q.id].w);
+  else if (paperFilter !== "全部") qs = qs.filter(q => q.type === paperFilter);
+  let lastG = null;
+  const body = qs.map(q => { const show = q.g && q.g !== lastG; lastG = q.g; const p = S.ans[q.id] && paperMode === "answer" ? null : null; return cardHTML(q, { mode: paperMode, showGroup: show, groupOpen: true, allowReveal: true, pick: p }); }).join("") || `<p class="empty">這個篩選條件下沒有題目。</p>`;
+  return `<div class="read"><a href="#papers" class="small">← 歷屆試卷</a><h1 style="font-size:32px;margin-top:6px">${e.year} 學年度 ${e.subj}</h1><p class="muted small">共同科目．${e.n} 題．每題 2 分</p>
+  <div class="tools"><div class="seg" role="group" aria-label="模式"><button data-pmode="answer" class="${paperMode === "answer" ? "on" : ""}">作答模式</button><button data-pmode="reveal" class="${paperMode === "reveal" ? "on" : ""}">背誦模式</button></div><a class="btn sm" href="#mock-${id}">這份來模擬考</a></div>
+  <div class="row" style="margin-bottom:16px">${types.map(t => `<button class="fchip ${paperFilter === t ? "on" : ""}" data-pf="${t}">${t}</button>`).join("")}</div>${body}</div>`;
+}
+/* --- 題型練習 --- */
+let sess = null; let prefSubj = "國文";
+function vPracticeSetup() {
+  const subj = prefSubj; const years = D.exams.filter(e => e.subj === subj).map(e => e.year);
+  return `<div class="read"><h1 style="font-size:32px">題型練習</h1><p class="muted" style="margin-top:6px">依科目、年度、題型隨機抽題，一題一題作答、立即看詳解。題組題會附上整篇文章。</p>
+  <form class="panel form" id="pform" style="margin-top:18px">
+   <div><label class="t">科目</label><div class="seg">${["國文", "英文"].map(s => `<button type="button" data-psubj="${s}" class="${s === subj ? "on" : ""}">${s}</button>`).join("")}</div></div>
+   <div><label class="t">年度</label><div class="checks">${years.map(y => `<label><input type="checkbox" name="y" value="${y}" checked>${y} 學年度</label>`).join("")}</div></div>
+   <div><label class="t">題型</label><div class="checks">${TYPES[subj].map(t => `<label><input type="checkbox" name="t" value="${t}" checked>${t}</label>`).join("")}</div></div>
+   <div><label class="t">範圍</label><div class="checks"><label><input type="radio" name="r" value="all" checked>全部題目</label><label><input type="radio" name="r" value="new">只出沒做過的</label><label><input type="radio" name="r" value="wrong">只出錯題本</label></div></div>
+   <div><label class="t">題數</label><div class="checks">${[10, 20, 30, 50].map((n, i) => `<label><input type="radio" name="n" value="${n}" ${i === 1 ? "checked" : ""}>${n} 題</label>`).join("")}</div></div>
+   <div class="row"><button class="btn pri" type="submit">開始練習</button><span class="muted small" id="pcount"></span></div>
+  </form></div>`;
+}
+function pickPool(f) {
+  const ys = [...f.querySelectorAll("[name=y]:checked")].map(x => +x.value);
+  const ts = [...f.querySelectorAll("[name=t]:checked")].map(x => x.value);
+  const r = f.querySelector("[name=r]:checked").value;
+  return QS.filter(q => EX[q.ex].subj === prefSubj && ys.includes(EX[q.ex].year) && ts.includes(q.type) && (r === "all" || (r === "new" ? !S.ans[q.id] : S.wrong[q.id])));
+}
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function startSession(ids, label, fromWrong) { sess = { ids, i: 0, picks: {}, label, fromWrong }; location.hash = "session"; render(); }
+function vSession() {
+  if (!sess || !sess.ids.length) return `<div class="read empty">目前沒有進行中的練習。<p style="margin-top:12px"><a class="btn pri" href="#practice">設定練習</a></p></div>`;
+  const n = sess.ids.length;
+  if (sess.i >= n) {
+    const ok = sess.ids.filter(id => sess.picks[id] === QM[id].ans).length;
+    const wrongs = sess.ids.filter(id => sess.picks[id] && sess.picks[id] !== QM[id].ans);
+    return `<div class="read"><h1 style="font-size:32px">練習完成</h1><div class="panel" style="margin-top:16px"><div class="score"><b class="num">${ok}</b><span>/ ${n} 題答對（${Math.round(ok / n * 100)}%）</span></div><p class="muted small" style="margin-top:8px">${sess.label}</p><div class="row" style="margin-top:16px">${wrongs.length ? `<button class="btn pri" data-redo="${wrongs.join(",")}">再練這次錯的 ${wrongs.length} 題</button>` : ""}<a class="btn" href="#practice">重新設定</a><a class="btn" href="#wrong">看錯題本</a></div></div>
+    ${wrongs.map(id => cardHTML(QM[id], { mode: "review", pick: sess.picks[id], showGroup: !!QM[id].g, groupOpen: false, tag: exLabel(QM[id].ex) })).join("")}</div>`;
+  }
+  const q = QM[sess.ids[sess.i]];
+  const pick = sess.picks[q.id] || null;
+  return `<div class="read"><div class="sbar"><div class="row"><span><b>${sess.label}</b>　<span class="num">${sess.i + 1} / ${n}</span></span><span class="row"><button class="btn sm" data-sess="prev" ${sess.i ? "" : "disabled"}>上一題</button><button class="btn sm pri" data-sess="next">${pick ? (sess.i + 1 === n ? "看結果" : "下一題") : "跳過"}</button></span></div><div class="prog"><i style="width:${(sess.i + 1) / n * 100}%"></i></div></div>
+  ${cardHTML(q, { mode: "answer", pick, showGroup: true, groupOpen: true, tag: exLabel(q.ex) + " 第 " + q.no + " 題", title: "第 " + (sess.i + 1) + " 題" })}</div>`;
+}
+/* --- 模擬考 --- */
+let mock = null;
+function vMockList() {
+  return `<div class="read"><h1 style="font-size:32px">模擬考</h1><p class="muted" style="margin-top:6px">比照正式考試：每科 50 題、${CONFIG.mockMinutes} 分鐘、每題 2 分、答錯不倒扣。作答時不會顯示對錯，交卷後才計分並看詳解。</p>
+  <div class="grid" style="margin-top:18px">${D.exams.map(e => { const best = S.mocks.filter(m => m.ex === e.id).reduce((a, m) => Math.max(a, m.score), -1); return `<div class="tile"><span class="subj" style="align-self:flex-start">${e.subj}</span><h3>${e.year} 學年度 ${e.subj}</h3><p class="small muted">${best >= 0 ? "最佳成績 " + best + " 分" : "尚未考過"}</p><div class="row"><a class="btn sm pri" href="#mock-${e.id}">開始</a></div></div>`; }).join("")}</div></div>`;
+}
+function vMock(id) {
+  const e = EX[id]; if (!e) return vMockList();
+  if (!mock || mock.ex !== id) {
+    return `<div class="read"><a href="#mock" class="small">← 模擬考</a><h1 style="font-size:32px;margin-top:6px">${e.year} 學年度 ${e.subj}　模擬考</h1><div class="panel" style="margin-top:16px"><table class="t"><tbody><tr><th>題數</th><td>${e.n} 題單一選擇題</td></tr><tr><th>時間</th><td>${CONFIG.mockMinutes} 分鐘，時間到自動交卷</td></tr><tr><th>計分</th><td>每題 2 分，滿分 100，答錯不倒扣</td></tr><tr><th>提醒</th><td>正式考試不得使用計算器；可隨時在下方答案卡跳到任一題</td></tr></tbody></table><div class="row" style="margin-top:16px"><button class="btn pri" data-mstart="${id}">開始計時作答</button></div></div></div>`;
+  }
+  const qs = QS.filter(q => q.ex === id);
+  const ended = mock.done;
+  let lastG = null;
+  const list = qs.map(q => { const show = q.g && q.g !== lastG; lastG = q.g; return cardHTML(q, { mode: ended ? "review" : "mock", pick: mock.picks[q.id] || null, showGroup: show, groupOpen: true }); }).join("");
+  const sheet = qs.map(q => { const p = mock.picks[q.id]; const c = ended ? (p === q.ans ? "ok" : "ng") : ""; return `<a href="#q-${q.id}" data-jump="${q.id}" class="${c}"><span>${q.no}</span><span class="bub ${p && !ended ? "f" : ""}"></span></a>`; }).join("");
+  const answered = Object.keys(mock.picks).length;
+  let head;
+  if (ended) {
+    const ok = qs.filter(q => mock.picks[q.id] === q.ans).length;
+    const byType = TYPES[e.subj].map(t => { const tq = qs.filter(q => q.type === t); const o = tq.filter(q => mock.picks[q.id] === q.ans).length; return tq.length ? `<tr><td>${t}</td><td class="num">${o} / ${tq.length}</td></tr>` : ""; }).join("");
+    head = `<div class="panel" style="margin-bottom:18px"><div class="score"><b class="num">${ok * 2}</b><span>分．答對 ${ok} / ${qs.length} 題．用時 ${Math.floor(mock.secs / 60)} 分 ${mock.secs % 60} 秒</span></div><table class="t" style="margin-top:12px"><thead><tr><th>題型</th><th>答對</th></tr></thead><tbody>${byType}</tbody></table><p class="small muted" style="margin-top:10px">答案卡：綠色答對、紅色答錯（含未作答）。下方每題都附詳解，錯題已收進錯題本。</p><div class="sheet" style="margin-top:12px">${sheet}</div><div class="row" style="margin-top:14px"><button class="btn" data-mreset="${id}">重新再考一次</button><a class="btn" href="#wrong">看錯題本</a></div></div>`;
+  } else {
+    head = `<div class="sbar"><div class="row"><span><b>${e.year} ${e.subj}</b>　已答 <span class="num" id="m-ans">${answered}</span>/${qs.length}</span><span class="row"><span class="timer num" id="m-timer">--:--</span><button class="btn sm pri" data-msubmit="1">交卷</button></span></div></div><details class="panel" style="margin-bottom:16px"><summary style="cursor:pointer;font-weight:700">答案卡（點題號跳題）</summary><div class="sheet" id="m-sheet" style="margin-top:12px">${sheet}</div></details>`;
+  }
+  return `<div class="read">${head}${list}</div>`;
+}
+function tick() {
+  if (!mock || mock.done) return;
+  const left = Math.max(0, mock.end - Date.now());
+  const el = $("#m-timer"); if (el) { const m = Math.floor(left / 6e4), s = Math.floor(left / 1e3) % 60; el.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`; el.classList.toggle("low", left < 6e5); }
+  if (left <= 0) submitMock();
+}
+function submitMock() {
+  if (!mock || mock.done) return;
+  const qs = QS.filter(q => q.ex === mock.ex);
+  mock.done = true; mock.secs = Math.round((Date.now() - mock.start) / 1000);
+  const ok = qs.filter(q => mock.picks[q.id] === q.ans).length;
+  qs.forEach(q => { const p = mock.picks[q.id]; if (p) record(q, p); else S.wrong[q.id] = Date.now(); });
+  S.mocks.push({ ex: mock.ex, score: ok * 2, secs: mock.secs, date: Date.now() }); save();
+  clearInterval(timerId); render(); scrollTo(0, 0);
+}
+/* --- 錯題本 / 收藏 / 搜尋 / 簡章 --- */
+function vList(kind) {
+  const src = kind === "wrong" ? S.wrong : S.stars;
+  const ids = QS.filter(q => src[q.id]).map(q => q.id);
+  const title = kind === "wrong" ? "錯題本" : "收藏題目";
+  const intro = kind === "wrong" ? "做錯（或模擬考沒作答）的題目會自動收進來；在「練習錯題」中答對就會移出。" : "在題目右上角按 ★ 收藏，方便考前複習。";
+  if (!ids.length) return `<div class="read"><h1 style="font-size:32px">${title}</h1><p class="empty">${kind === "wrong" ? "目前沒有錯題，繼續保持！" : "還沒有收藏任何題目。"}</p></div>`;
+  const sub = s => ids.filter(id => EX[QM[id].ex].subj === s);
+  const block = s => { const a = sub(s); return a.length ? `<div class="sec-h"><h2>${s}　${a.length} 題</h2><button class="btn sm pri" data-run="${a.join(",")}" data-label="${title}・${s}" data-fw="${kind === "wrong" ? 1 : ""}">練習這 ${a.length} 題</button></div>${a.map(id => cardHTML(QM[id], { mode: "reveal", showGroup: !!QM[id].g, groupOpen: false, tag: exLabel(QM[id].ex), title: exLabel(QM[id].ex) + " 第 " + QM[id].no + " 題" }) + (kind === "wrong" ? `<div class="row" style="margin:-6px 0 18px"><button class="btn sm ghost" data-unwrong="${id}">我已經會了，移出錯題本</button></div>` : "")).join("")}` : ""; };
+  return `<div class="read"><h1 style="font-size:32px">${title}</h1><p class="muted" style="margin-top:6px">${intro}</p>${block("國文")}${block("英文")}</div>`;
+}
+let sq = "";
+function searchResults() {
+  const k = sq.trim(); if (k.length < 2) return `<p class="muted small">輸入至少 2 個字，例如「虛與委蛇」、「so that」、「借代」。</p>`;
+  const kl = k.toLowerCase();
+  const hit = QS.filter(q => { const g = q.g ? GM[q.g] : null; const t = plain(q.stem.join(" ") + " " + q.opts.join(" ") + " " + q.exp + " " + (g ? g.paras.join(" ") + g.gexp : "")).toLowerCase(); return t.includes(kl); });
+  return `<p class="muted small">找到 ${hit.length} 題${hit.length > 30 ? "，先顯示前 30 題" : ""}</p>` + hit.slice(0, 30).map(q => cardHTML(q, { mode: "answer", showGroup: !!q.g, groupOpen: false, allowReveal: true, tag: exLabel(q.ex), title: exLabel(q.ex) + " 第 " + q.no + " 題" })).join("");
+}
+function vSearch() { return `<div class="read"><h1 style="font-size:32px">搜尋題目</h1><p class="muted" style="margin:6px 0 14px">搜尋題幹、選項、文章與詳解。</p><input type="search" id="sq" placeholder="輸入關鍵字…" value="${esc(sq)}"><div id="sres" style="margin-top:16px">${searchResults()}</div></div>`; }
+function vGuide() {
+  const rows = [
+    ["考試名稱", `${CONFIG.examYear} 學年度科技校院二年制統一入學測驗`],
+    ["考試日期", CONFIG.examDateText],
+    ["考試類別", "01 護理類（國文、英文、解剖生理學、基本護理學）／02 共同類（國文、英文），限擇一類別報考"],
+    ["共同類節次", "第 1 節 國文 8:30–9:50；第 2 節 英文 10:40–12:00（預備鈴 8:25、10:35，可入場）"],
+    ["題型與計分", "各科皆為單一選擇題，答錯不倒扣，每科滿分 100 分；各科均不得使用計算器"],
+    ["入場規定", "考試開始 20 分鐘後不得入場；開始 50 分鐘內不得離場"],
+    ["報名期間", CONFIG.regText + "，一律網路報名"],
+    ["報名費", "共同類：一般考生 600 元、中低收入戶 240 元、低收入戶全免（護理類 1,000／400／全免）"],
+    ["成績", CONFIG.scoreText + "；僅提供各科原始分數，並公布國文、英文的頂標、前標、均標、後標、底標"],
+    ["成績用途", "報考共同類即可憑國文或英文成績，報名採計該成績（或以其為門檻）的各校二技日間部、進修部申請入學"],
+  ];
+  return `<div class="read"><h1 style="font-size:32px">${CONFIG.examYear} 學年度簡章重點</h1><p class="muted" style="margin-top:6px">整理自技專校院入學測驗中心公告的二技統一入學測驗簡章，實際規定以簡章公告為主。</p>
+  <div class="panel" style="margin-top:16px"><table class="t"><tbody>${rows.map(r => `<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></div>
+  <div class="panel" style="margin-top:14px"><h3 style="font-size:18px;margin-bottom:6px">歷屆試卷題型配置</h3><table class="t"><thead><tr><th>科目</th><th>題型（依試卷順序）</th></tr></thead><tbody><tr><td>國文</td><td>50 題：字音字形、詞義、成語、語病、修辭等單題，以及多篇文言文、白話文、圖表題組</td></tr><tr><td>英文</td><td>字彙 15 題（第 1–15 題）、對話 10 題（第 16–25 題）、綜合測驗（克漏字）與閱讀測驗（含圖表）共 25 題</td></tr></tbody></table></div>
+  <p class="small muted" style="margin-top:14px">二技申請入學各校的報名資格與成績採計方式，請到技專校院招生委員會聯合會「二技申請入學招生網路平台」或各校簡章查詢。</p></div>`;
+}
+
+
+
+/* --- 讀書計畫 --- */
+const PK = "tcte2y-plan-v1";
+let P = { tcte: true, opto: false, goal: 60, done: {}, custom: {}, log: {} };
+try { const raw = localStorage.getItem(PK); if (raw) P = Object.assign(P, JSON.parse(raw)); } catch (e) {}
+const psave = () => { try { localStorage.setItem(PK, JSON.stringify(P)); } catch (e) {} };
+const DAY = 864e5;
+const ymd = d => { const x = new Date(d.getTime() + 8 * 36e5); return x.toISOString().slice(0, 10); };   // 台灣日期
+const twDate = str => new Date(str + "T00:00:00+08:00");
+const mondayOf = d => { const t = twDate(ymd(d)); const w = (t.getUTCDay() + 6) % 7; return new Date(t.getTime() - w * DAY + (new Date(t).getTimezoneOffset() * 0)); };
+function weekStarts() {
+  const start = twDate(ymd(new Date())); const wd = (new Date(start.getTime() + 8 * 36e5).getUTCDay() + 6) % 7;
+  const mon = new Date(start.getTime() - wd * DAY);
+  const ends = [];
+  if (P.tcte) ends.push(new Date(CONFIG.examDate)); if (P.opto) ends.push(new Date(CONFIG.optoDate));
+  const end = ends.length ? new Date(Math.max(...ends)) : new Date(CONFIG.examDate);
+  const out = []; for (let t = mon.getTime(); t <= end.getTime(); t += 7 * DAY) out.push(new Date(t));
+  return out;
+}
+const md = d => { const x = new Date(d.getTime() + 8 * 36e5); return `${x.getUTCMonth() + 1}/${x.getUTCDate()}`; };
+function buildPlan() {
+  const weeks = weekStarts();
+  const plan = weeks.map((w, i) => ({ key: ymd(w), start: w, end: new Date(w.getTime() + 6 * DAY), tasks: [] }));
+  const inWeek = (d, wk) => d >= wk.start && d < new Date(wk.end.getTime() + DAY);
+  const add = (wk, t) => wk.tasks.push(t);
+  if (P.tcte) {
+    const exam = new Date(CONFIG.examDate);
+    const tw = plan.filter(wk => wk.start <= exam);
+    const papers = D.exams.slice().sort((a, b) => a.year - b.year || a.subj.localeCompare(b.subj));
+    const mockPapers = papers.filter(e => e.year >= Math.max(...YRS) - 1);       // 最新兩年留給模擬考
+    const practice = papers.filter(e => !mockPapers.includes(e));
+    const n = tw.length; const sprint = Math.min(4, Math.max(1, Math.floor(n / 4)));
+    const base = tw.slice(0, Math.max(1, n - sprint - 1));
+    practice.forEach((e, j) => { const wk = base[Math.min(base.length - 1, Math.floor(j * base.length / practice.length))]; add(wk, { id: "p-" + e.id, k: "t", text: `逐題練習：${e.year} 年${e.subj}（50 題）`, href: "#paper-" + e.id, paper: e.id }); });
+    const sp = tw.slice(Math.max(0, n - sprint - 1), n - 1);
+    mockPapers.forEach((e, j) => { const wk = sp[Math.min(sp.length - 1, Math.floor(j * sp.length / mockPapers.length))] || tw[n - 1]; add(wk, { id: "m-" + e.id, k: "t", text: `模擬考：${e.year} 年${e.subj}（計時 80 分鐘）`, href: "#mock-" + e.id, mock: e.id }); });
+    tw.forEach((wk, i) => {
+      if (i < n - 1) { add(wk, { id: "w-" + wk.key, k: "t", text: "錯題本：把本週做錯的題目重做一遍", href: "#wrong" }); add(wk, { id: "v-" + wk.key, k: "t", text: "英文單字：每天 20 個，週末總複習" }); }
+      if (i % 3 === 2 && i < n - 1) add(wk, { id: "r-" + wk.key, k: "t", text: "國文：整理成語、字音字形筆記（從錯題本挑）" });
+    });
+    if (tw.length) add(tw[n - 1], { id: "x-final", k: "t", text: "考前週：只看錯題本與收藏，不做新題；確認准考證與考場", href: "#stars" });
+    const sd = twDate(CONFIG.tcteScoreDate); plan.forEach(wk => { if (inWeek(sd, wk)) add(wk, { id: "x-score", k: "k", text: "5/13 統測成績公告：查分並準備二技申請入學書面資料", href: "#pathways" }); });
+  }
+  if (P.opto) {
+    const exam = new Date(CONFIG.optoDate);
+    const ow = plan.filter(wk => wk.start <= exam); const n = ow.length; const subs = CONFIG.optoSubjects;
+    const finalN = Math.min(6, Math.max(2, Math.floor(n / 5)));
+    ow.forEach((wk, i) => {
+      if (i < n - finalN) {
+        const a = subs[(i * 2) % 5], b = subs[(i * 2 + 1) % 5];
+        add(wk, { id: `o1-${wk.key}`, k: "o", text: `${a}：讀一個單元重點＋做 50 題歷屆題` });
+        add(wk, { id: `o2-${wk.key}`, k: "o", text: `${b}：讀一個單元重點＋做 50 題歷屆題` });
+      } else if (i < n - 1) {
+        add(wk, { id: `of-${wk.key}`, k: "o", text: `衝刺：五科各一回歷屆試題（每科 50 題、60 分鐘）` });
+        add(wk, { id: `og-${wk.key}`, k: "o", text: "整理各科錯題與公式（視覺光學計算題優先）" });
+      } else add(wk, { id: "o-final", k: "o", text: "考前週：看錯題與公式卡，調整作息，確認入場證與考場" });
+    });
+    const rs = twDate(CONFIG.optoRegStart), re = twDate(CONFIG.optoRegEnd);
+    plan.forEach(wk => { if (inWeek(rs, wk) || inWeek(re, wk)) add(wk, { id: "o-reg", k: "k", text: `驗光師考試報名（${CONFIG.optoRegText}，考選部網路報名）` }); });
+    plan.forEach((wk, i, arr) => { const dups = wk.tasks.filter(t => t.id === "o-reg"); if (dups.length > 1) wk.tasks.splice(wk.tasks.lastIndexOf(dups[1]), 1); });
+  }
+  plan.forEach(wk => (P.custom[wk.key] || []).forEach(c => wk.tasks.push({ id: c.id, k: "c", text: c.text, custom: true })));
+  return plan;
+}
+function taskDone(t) {
+  if (t.paper) { const qs = QS.filter(q => q.ex === t.paper); if (qs.every(q => S.ans[q.id])) return true; }
+  if (t.mock && S.mocks.some(m => m.ex === t.mock)) return true;
+  return !!P.done[t.id];
+}
+function weekStats(wk) {
+  const a = wk.start.getTime(), b = a + 7 * DAY; let n = 0, ok = 0;
+  Object.values(S.ans).forEach(r => { if (r.t >= a && r.t < b) { n++; if (r.ok) ok++; } });
+  let mins = 0; for (let i = 0; i < 7; i++) mins += P.log[ymd(new Date(a + i * DAY))] || 0;
+  return { n, ok, mins };
+}
+function vPlan() {
+  const plan = buildPlan(); const today = ymd(new Date());
+  const all = plan.flatMap(w => w.tasks); const dn = all.filter(taskDone).length;
+  const cur = plan.find(w => today >= w.key && today <= ymd(w.end)) || plan[0];
+  const cs = cur ? weekStats(cur) : { n: 0, ok: 0, mins: 0 };
+  let streak = 0; for (let t = twDate(today).getTime(); (P.log[ymd(new Date(t))] || 0) > 0; t -= DAY) streak++;
+  const todayMin = P.log[today] || 0;
+  const days = cur ? Array.from({ length: 7 }, (_, i) => { const d = ymd(new Date(cur.start.getTime() + i * DAY)); const m = P.log[d] || 0; return `<div class="day ${d === today ? "today" : ""}"><div class="col"><i style="height:${Math.min(100, m / Math.max(P.goal, 1) * 100)}%"></i></div>${"一二三四五六日"[i]}<br><span class="num">${m}</span></div>`; }).join("") : "";
+  const weeks = plan.map((wk, i) => {
+    const t = wk.tasks; const d = t.filter(taskDone).length; const isNow = wk === cur; const past = ymd(wk.end) < today;
+    const st = weekStats(wk);
+    const list = t.map(x => { const ok = taskDone(x); const auto = (x.paper || x.mock) ? `<span class="small muted">（${x.paper ? "做完 50 題自動勾選" : "交卷後自動勾選"}）</span>` : ""; const prog = x.paper ? ` <span class="chip">${QS.filter(q => q.ex === x.paper && S.ans[q.id]).length}/50</span>` : "";
+      return `<div class="task ${ok ? "done" : ""}"><input type="checkbox" data-task="${x.id}" ${ok ? "checked" : ""} ${(x.paper || x.mock) && ok && !P.done[x.id] ? "disabled" : ""} aria-label="完成"><div class="tx"><span class="tag ${x.k}">${{ t: "統測", o: "驗光師", k: "重要日期", c: "自訂" }[x.k]}</span>${x.href ? `<a href="${x.href}">${esc(x.text)}</a>` : esc(x.text)}${prog} ${auto}</div>${x.custom ? `<button class="lnk" data-delc="${wk.key}|${x.id}">刪除</button>` : ""}</div>`; }).join("") || `<p class="muted small">這週沒有排定任務。</p>`;
+    return `<details class="wk ${isNow ? "now" : ""}" ${isNow ? "open" : ""}><summary><span class="wt">第 ${i + 1} 週${isNow ? "（本週）" : ""}</span><span class="wd">${md(wk.start)}–${md(wk.end)}</span><span class="wbar"><span class="bar" style="display:block"><i style="width:${t.length ? d / t.length * 100 : 0}%"></i></span></span><span class="small ${past && d < t.length ? "" : "muted"}" style="${past && d < t.length ? "color:var(--amber)" : ""}">${d}/${t.length}</span></summary><div class="wbody">${list}<p class="small muted" style="margin-top:8px">本週作答 ${st.n} 題${st.n ? `・正確率 ${Math.round(st.ok / st.n * 100)}%` : ""}・讀書 ${st.mins} 分鐘</p><div class="addrow"><input type="text" placeholder="新增自訂任務，例如：背 30 個單字" data-addin="${wk.key}" maxlength="60"><button class="btn sm" data-addc="${wk.key}">新增</button></div></div></details>`;
+  }).join("");
+  return `<div class="read"><h1 style="font-size:32px">讀書計畫追蹤</h1><p class="muted" style="margin-top:6px">依考試日期自動排出每週任務。逐題練習做完 50 題、模擬考交卷，對應任務會自動勾選；其他任務自己勾。紀錄只存在這台裝置的瀏覽器。</p>
+  <div class="panel" style="margin-top:16px"><div class="row" style="justify-content:space-between"><div class="checks"><label><input type="checkbox" data-pset="tcte" ${P.tcte ? "checked" : ""}>二技統測（${CONFIG.examDateText}）</label><label><input type="checkbox" data-pset="opto" ${P.opto ? "checked" : ""}>驗光師考試（預定 ${CONFIG.optoDateText}）</label></div>
+  <label class="row small">每日目標 <select data-goal style="min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 8px">${[30, 45, 60, 90, 120, 180].map(g => `<option ${g === P.goal ? "selected" : ""}>${g}</option>`).join("")}</select> 分鐘</label></div></div>
+  ${cdHTML().replace('class="cds"', 'class="cds" style="margin-top:14px"')}
+  <div class="pl-top" style="margin-top:14px"><div class="stat"><b class="num">${all.length ? Math.round(dn / all.length * 100) : 0}%</b><span>整體完成 ${dn}/${all.length} 項任務</span></div><div class="stat"><b class="num">${cs.n}</b><span>本週作答題數${cs.n ? `（正確率 ${Math.round(cs.ok / cs.n * 100)}%）` : ""}</span></div><div class="stat"><b class="num">${streak}</b><span>連續讀書天數</span></div></div>
+  <div class="panel" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h3 style="font-size:18px">今天讀了 <span class="num">${todayMin}</span> 分鐘<span class="small muted">／目標 ${P.goal}</span></h3><div class="minbtns">${[15, 30, 60].map(m => `<button class="btn sm" data-addmin="${m}">＋${m}</button>`).join("")}<button class="btn sm ghost" data-addmin="-15">−15</button></div></div><div class="days">${days}</div></div>
+  <div class="sec-h"><h2>每週任務</h2><span class="muted small">共 ${plan.length} 週</span></div>${weeks}
+  <p class="small muted" style="margin-top:14px">驗光師考試日期為考選部 116 年考試期日計畫表的預定日期，以應考須知公告為準。</p></div>`;
+}
+
+/* --- 升學管道 --- */
+const PATH_HELP = {
+  a: { t: "二技（科技校院二年制）", d: "想繼續走技職體系、念科技大學，或想用統測成績＋書面資料申請，二技是最多五專生選擇的路。先考二技統測（共同類只考國文、英文），再報名各校申請入學。", go: "#practice" },
+  b: { t: "插班大學（大學轉學考）", d: "想進普通大學，尤其是國立大學的特定學系，就準備轉學考。暑假轉學考以筆試為主，考科由各校系自訂，通常 2～4 科，要提早鎖定目標校系的考科。", go: "" },
+  c: { t: "插班四技（科大轉學考）", d: "想進特定科技大學的四技部，可以看該校的轉學招生。各校自辦，有的考筆試、有的看書面資料加面試，名額視各系缺額而定。", go: "" },
+  d: { t: "先就業、再進修", d: "視光科畢業並實習期滿，就可以報考驗光師。工作幾年後，五專畢業離校滿三年即可用同等學力報考碩士班，也可以念進修部二技邊工作邊讀。", go: "" }
+};
+function vPath() {
+  return `<div class="read">
+  <h1 style="font-size:34px">五專畢業後的升學管道</h1>
+  <p class="lead muted" style="margin-top:8px;font-size:17px">五專畢業取得專科學歷（副學士）。想拿學士學位，主要有二技、插班大學、插班四技三條路，都是從「大三」讀起、約兩年畢業。也可以先就業，之後再進修或直接報考研究所。</p>
+  <div class="flow" aria-label="升學路徑示意"><span class="hi">五專畢業</span><i>→</i><span>二技／插大／插四技（2 年）</span><i>→</i><span>學士</span><i>→</i><span>碩士班</span></div>
+  <p class="note" style="margin-top:16px"><b>視光科同學先知道：</b>依《驗光人員法》第 2 條，專科以上學校驗光或視光系、科畢業，並經實習期滿成績及格、領有畢業證書，就可以報考驗光師。所以升學不是為了考照，而是為了學士學位、更深的專業與研究所。</p>
+
+  <div class="sec-h"><h2>考試倒數</h2></div>${cdHTML()}
+  <div class="sec-h"><h2>三條升學路＋一條進修路</h2></div>
+  <div class="route">
+   <div class="rcard"><h3>二技</h3><p class="small muted">科技大學二年制學士班</p><dl><dt>要考什麼</dt><dd>二技統測（共同類：國文、英文）</dd><dt>怎麼申請</dt><dd>各校「申請入學」：統測成績＋書審、面試或筆試（各校自訂）</dd><dt>還有</dt><dd>技優保送／技優甄審（競賽、證照）</dd><dt>適合</dt><dd>想留在技職體系、念同領域科大</dd></dl></div>
+   <div class="rcard b"><h3>插班大學</h3><p class="small muted">普通大學轉學考（插班三年級）</p><dl><dt>要考什麼</dt><dd>各校系自訂，暑轉多為筆試 2～4 科（常見英文＋專業科目）</dd><dt>時間</dt><dd>暑轉為主（名額較多），寒轉多為書審＋面試</dd><dt>適合</dt><dd>想進普通大學、國立大學或跨領域</dd></dl></div>
+   <div class="rcard c"><h3>插班四技</h3><p class="small muted">科技大學四技部轉學招生</p><dl><dt>要考什麼</dt><dd>各校自辦，筆試或書審＋面試</dd><dt>名額</dt><dd>依各系缺額，每年不固定</dd><dt>適合</dt><dd>已鎖定特定科大、特定系</dd></dl></div>
+   <div class="rcard d"><h3>先就業再進修</h3><p class="small muted">考照、工作、在職進修</p><dl><dt>考照</dt><dd>視光科畢業＋實習期滿可報考驗光師</dd><dt>進修</dt><dd>二技進修部、在職專班（例如中山醫視光二年制在職專班，見下方）</dd><dt>研究所</dt><dd>五專畢業離校滿 3 年，可用同等學力報考碩士班（各校可另訂條件）</dd></dl></div>
+  </div>
+
+
+  <div class="sec-h"><h2>學校實例：中山醫學大學視光學系二年制在職專班</h2></div>
+  <div class="panel">
+   <p class="small muted" style="margin-bottom:10px">整理自中山醫學大學 115 學年度招生簡章。下表日期是 115 年的，僅供參考，新學年度請以學校公告的簡章為準。</p>
+   <p>這是「在職專班」，<b>報名要有視光相關工作經驗並附服務證明</b>，所以適合畢業後先在眼鏡公司、驗光所或眼科工作的學長姐，不適合應屆直升。考試不採計二技統測，自己辦筆試＋書審。</p>
+   <table class="t stack" style="margin-top:12px"><tbody>
+    <tr><th>招生名額</th><td>40 名（報名未達 25 名，學校得停止招生並退費）</td></tr>
+    <tr><th>修業年限</th><td>3 年</td></tr>
+    <tr><th>上課時間</th><td>週一至週五排課 2～3 天，以日間為主，部分夜間</td></tr>
+    <tr><th>學歷資格</th><td>專科以上學校畢業，或符合報考二技的同等學力</td></tr>
+    <tr><th>工作年資</th><td>曾有視光相關工作經驗，持有服務證明</td></tr>
+    <tr><th>考試與計分</th><td>筆試「視光學」100 分（80 分鐘）＋書面審查 100 分；同分先比書面審查，再比視光學；任一科零分不錄取</td></tr>
+    <tr><th>書審資料</th><td>學歷證件、服務證明書、工作經驗及專業表現、學習知能與特殊表現（含歷年成績單）</td></tr>
+    <tr><th>報名費</th><td>1,000 元（中低收入戶 400 元、低收入戶全免）</td></tr>
+    <tr><th>學分抵免</th><td>專科成績不得辦理學分抵免</td></tr>
+   </tbody></table>
+   <h3 style="font-size:17px;margin-top:16px">115 學年度日程（參考）</h3>
+   <ol class="tl">
+    <li><span class="when">6/8 – 7/3</span><b>網路報名、繳費、寄送書審資料</b>7/3 前郵寄（限時掛號）或送到學校招生組</li>
+    <li><span class="when">7/15</span><b>自行上網列印准考證</b></li>
+    <li><span class="when">7/18（六）09:00–10:20</span><b>筆試：視光學</b>地點：中山醫學大學正心樓（台中市南區建國北路一段 110 號）</li>
+    <li><span class="when">7/23・7/29</span><b>寄發成績單・放榜</b></li>
+    <li><span class="when">8/19 上午</span><b>正取生註冊報到</b></li>
+   </ol>
+   <h3 style="font-size:17px">怎麼準備</h3>
+   <ul class="chk">
+    <li>視光學筆試：可以拿驗光師國考「視光學」歷屆題練習，觀念和題型相近</li>
+    <li>工作期間就開始整理：工作內容、驗光或配鏡經驗、參加過的繼續教育與證照</li>
+    <li>請公司開立服務證明書，確認年資與職務寫清楚</li>
+    <li>保留五專歷年成績單，書審會用到</li>
+   </ul>
+   <p class="small muted" style="margin-top:10px">洽詢：中山醫學大學招生組 04-36097127；視光學系 04-36097350。</p>
+  </div>
+  <div class="sec-h"><h2>我比較適合哪一條？</h2></div>
+  <div class="panel"><p>選一個最像你的想法：</p>
+   <div class="quiz">
+    <button class="opt" data-path="a"><span class="b">A</span><span>我想繼續念同領域，申請時可以展現實習、證照、專題成果</span></button>
+    <button class="opt" data-path="b"><span class="b">B</span><span>我想進普通大學（例如國立大學），願意專心準備筆試</span></button>
+    <button class="opt" data-path="c"><span class="b">C</span><span>我已經有很想去的科技大學和科系</span></button>
+    <button class="opt" data-path="d"><span class="b">D</span><span>我想先考驗光師、工作累積經驗，之後再進修</span></button>
+   </div>
+   <div id="path-ans" style="margin-top:14px"></div>
+   <p class="small muted" style="margin-top:10px">不用只選一條：很多同學同時報二技統測和轉學考，多一次機會。</p>
+  </div>
+
+  <div class="sec-h"><h2>二技：一年怎麼走（以 116 學年度為例）</h2></div>
+  <ol class="tl">
+   <li><span class="when">五專四年級～五年級上</span><b>先查目標校系</b>到「二技申請入學招生網路平台」查各校系是否採計統測、採計哪些科目、有沒有門檻，再決定要不要考、考哪一類。</li>
+   <li><span class="when">115/11/30 – 12/7</span><b>報名二技統測</b>一律網路報名。共同類報名費一般考生 600 元（中低收入戶減免 60%、低收入戶全免）。</li>
+   <li><span class="when">116/4/25（日）</span><b>考試</b>第 1 節國文 8:30–9:50，第 2 節英文 10:40–12:00；單選題、不倒扣、不能用計算器。</li>
+   <li><span class="when">116/5/13（四）</span><b>成績公告</b>開放網路查分，並公布國文、英文的五標。</li>
+   <li><span class="when">統測後～暑假前</span><b>申請入學</b>各校報名期間不同，依各校簡章上傳書面資料、參加面試或筆試，之後放榜、報到。</li>
+  </ol>
+  <p class="small muted">日期取自 116 學年度二技統一入學測驗簡章；申請入學各校日程不同，一律以各校簡章公告為主。</p>
+
+  <div class="sec-h"><h2>怎麼準備</h2></div>
+  <div class="cols2">
+   <div class="panel"><h3 style="font-size:18px">二技申請入學</h3><ul class="chk">
+    <li>國文、英文：用本站歷屆試題每週固定練，錯題本重複做到會</li>
+    <li>在校成績：申請時會看歷年成績與排名，五專後兩年要穩住</li>
+    <li>證照與競賽：專業證照、技能競賽可用於書審，也可能符合技優甄審</li>
+    <li>實習與專題：整理實習心得、專題成果、照片與紀錄</li>
+    <li>書面資料：自傳、讀書計畫、就讀動機，寫出「為什麼是這個系」</li>
+    <li>面試：練習 1 分鐘自我介紹、說明實習經驗與未來規劃</li>
+   </ul></div>
+   <div class="panel"><h3 style="font-size:18px">轉學考（插大、插四技）</h3><ul class="chk">
+    <li>先鎖定 3～5 個目標校系，查清楚報名資格與考科</li>
+    <li>英文幾乎是共同考科：單字、文法、閱讀要長期累積</li>
+    <li>專業科目依系而定（例如普通物理、普通生物、微積分），提早補基礎</li>
+    <li>找目標校系的歷屆考古題，掌握題型與難度</li>
+    <li>注意各校報名時間不同、可能撞期，排好考試行事曆</li>
+    <li>寒轉、書審類：準備成績單、讀書計畫與面試</li>
+   </ul></div>
+  </div>
+
+  <div class="sec-h"><h2>常見問題</h2></div>
+  <details class="panel" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:700">二技統測要考哪一類？</summary><p style="margin-top:8px">統測分「01 護理類」與「02 共同類」，限擇一。非護理科系的同學通常報共同類，只考國文、英文兩科，就可以報名採計國文或英文成績的各校二技日間部、進修部申請入學。</p></details>
+  <details class="panel" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:700">二技、插大畢業的學歷一樣嗎？</summary><p style="margin-top:8px">都是學士學位。差別在學校體系與入學方式：二技屬科技大學，用統測成績＋申請；插大是進普通大學的大三，主要考筆試。</p></details>
+  <details class="panel" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:700">我可以同時準備兩條路嗎？</summary><p style="margin-top:8px">可以。二技統測在 4 月，暑假轉學考多在 6～7 月，時間錯開；英文是兩邊共同的基本功。</p></details>
+  <details class="panel" style="margin-bottom:10px"><summary style="cursor:pointer;font-weight:700">不升學可以直接考研究所嗎？</summary><p style="margin-top:8px">可以。依「入學大學同等學力認定標準」，五年制專科畢業離校三年以上，可用同等學力報考碩士班；各校可能另訂工作經驗等條件，請看各校簡章。</p></details>
+
+  <div class="row" style="margin-top:22px"><a class="btn pri" href="#practice">開始練國文英文</a><a class="btn" href="#guide">看統測簡章重點</a></div>
+  <div class="panel small" style="margin-top:22px"><b>資料來源</b>（實際規定一律以各招生簡章公告為主）
+   <ul style="margin:6px 0 0;padding-left:20px">
+    <li>技專校院入學測驗中心：116 學年度科技校院二年制統一入學測驗簡章 <a href="https://www.tcte.edu.tw/">www.tcte.edu.tw</a></li>
+    <li>二技申請入學招生網路平台 <a href="https://ent20.jctv.ntut.edu.tw/tapply/">ent20.jctv.ntut.edu.tw/tapply</a></li>
+    <li>技專校院招生策略委員會「二技多元入學進路指南」 <a href="https://www.techadmi.edu.tw/">www.techadmi.edu.tw</a></li>
+    <li>全國法規資料庫：驗光人員法、入學大學同等學力認定標準 <a href="https://law.moj.gov.tw/">law.moj.gov.tw</a></li>
+   </ul></div>
+  </div>`;
+}
+
+/* ===== 路由（#名稱） ===== */
+function render() {
+  const h = (location.hash || "#home").slice(1);
+  if (timerId && !(h.startsWith("mock-") && mock && !mock.done)) { clearInterval(timerId); timerId = null; }
+  let html, nav = h.split("-")[0];
+  if (h === "home" || h === "") html = vHome();
+  else if (h === "papers") html = vPapers();
+  else if (h.startsWith("paper-")) { html = vPaper(h.slice(6)); nav = "papers"; }
+  else if (h === "practice") html = vPracticeSetup();
+  else if (h === "session") { html = vSession(); nav = "practice"; }
+  else if (h === "mock") html = vMockList();
+  else if (h.startsWith("mock-")) { html = vMock(h.slice(5)); nav = "mock"; }
+  else if (h === "wrong" || h === "stars") html = vList(h);
+  else if (h === "search") html = vSearch();
+  else if (h === "guide") html = vGuide();
+  else if (h === "pathways") html = vPath();
+  else if (h === "plan") html = vPlan();
+  else html = vHome();
+  app.innerHTML = html;
+  cdTick();
+  document.querySelectorAll("#links a").forEach(a => a.classList.toggle("on", a.dataset.r === nav));
+  if (h === "practice") updCount();
+  if (h.startsWith("mock-") && mock && !mock.done) { tick(); if (!timerId) timerId = setInterval(tick, 1000); }
+}
+let lastHash = location.hash;
+addEventListener("hashchange", () => {
+  const h = location.hash;
+  if (h.startsWith("#q-")) return;
+  if (h !== lastHash) { if (!h.startsWith("#paper-")) paperFilter = "全部"; lastHash = h; render(); scrollTo(0, 0); }
+});
+function updCount() { const f = $("#pform"); if (f) $("#pcount").textContent = `符合條件 ${pickPool(f).length} 題`; }
+
+/* ===== 事件 ===== */
+app.addEventListener("click", ev => {
+  const t = ev.target.closest("button,a"); if (!t) return;
+  const d = t.dataset;
+  if (d.q && d.l) {
+    const q = QM[d.q];
+    const h = location.hash.slice(1);
+    if (h.startsWith("mock-") && mock && !mock.done) {
+      mock.picks[q.id] = mock.picks[q.id] === d.l ? undefined : d.l; if (!mock.picks[q.id]) delete mock.picks[q.id];
+      replaceCard(q, { mode: "mock", pick: mock.picks[q.id] || null });
+      const a = $("#m-ans"); if (a) a.textContent = Object.keys(mock.picks).length;
+      const sh = document.querySelector(`#m-sheet [data-jump="${q.id}"] .bub`); if (sh) sh.classList.toggle("f", !!mock.picks[q.id]);
+      return;
+    }
+    if (h === "session") { if (sess.picks[q.id]) return; sess.picks[q.id] = d.l; record(q, d.l, sess.fromWrong); render(); return; }
+    record(q, d.l, h === "wrong"); replaceCard(q, { mode: "answer", pick: d.l });
+    return;
+  }
+  if (d.xadd) { xEdit = null; xFormOpen = true; xDel = null; render(); app.querySelector("#xform [name=name]")?.focus(); return; }
+  if (d.xedit) { xEdit = d.xedit; xFormOpen = true; xDel = null; render(); app.querySelector("#xform")?.scrollIntoView({ block: "center" }); return; }
+  if (d.xcancel) { xEdit = null; xFormOpen = false; render(); return; }
+  if (d.xdel) { xDel = d.xdel; render(); return; }
+  if (d.xdelno) { xDel = null; render(); return; }
+  if (d.xdelok) { XS = XS.filter(x => x.id !== d.xdelok); xDel = null; xsave(); render(); return; }
+  if (d.addmin) { const k = ymd(new Date()); P.log[k] = Math.max(0, (P.log[k] || 0) + (+d.addmin)); psave(); render(); return; }
+  if (d.addc) { const inp = app.querySelector(`[data-addin="${d.addc}"]`); const v = inp && inp.value.trim(); if (!v) return; (P.custom[d.addc] = P.custom[d.addc] || []).push({ id: "c" + Date.now(), text: v }); psave(); render(); const el = app.querySelector(`[data-addin="${d.addc}"]`); el && el.closest("details").setAttribute("open", ""); return; }
+  if (d.delc) { const [wk, id] = d.delc.split("|"); P.custom[wk] = (P.custom[wk] || []).filter(c => c.id !== id); delete P.done[id]; psave(); render(); return; }
+  if (d.path) {
+    const p = PATH_HELP[d.path];
+    app.querySelectorAll("[data-path]").forEach(b => b.classList.toggle("pick", b === t));
+    $("#path-ans").innerHTML = `<div class="exp"><h4>${esc(p.t)}</h4><div>${esc(p.d)}</div></div>`;
+    return;
+  }
+  if (d.reveal) { replaceCard(QM[d.reveal], { mode: "reveal" }); return; }
+  if (d.star) { const id = d.star; if (S.stars[id]) delete S.stars[id]; else S.stars[id] = Date.now(); save(); t.classList.toggle("on", !!S.stars[id]); return; }
+  if (d.pmode) { paperMode = d.pmode; render(); return; }
+  if (d.pf) { paperFilter = d.pf; render(); return; }
+  if (d.psubj) { prefSubj = d.psubj; render(); return; }
+  if (d.subj) { prefSubj = d.subj; }
+  if (d.sess) { if (d.sess === "prev") sess.i = Math.max(0, sess.i - 1); else sess.i++; render(); scrollTo(0, 0); return; }
+  if (d.redo) { startSession(shuffle(d.redo.split(",")), "再練錯題", true); return; }
+  if (d.run) { startSession(shuffle(d.run.split(",")), d.label, !!d.fw); return; }
+  if (d.unwrong) { delete S.wrong[d.unwrong]; save(); render(); return; }
+  if (d.mstart) { mock = { ex: d.mstart, picks: {}, start: Date.now(), end: Date.now() + CONFIG.mockMinutes * 6e4, done: false }; render(); scrollTo(0, 0); return; }
+  if (d.mreset) { mock = null; render(); return; }
+  if (d.msubmit) {
+    const qs = QS.filter(q => q.ex === mock.ex); const left = qs.length - Object.keys(mock.picks).length;
+    $("#dlg").innerHTML = `<div class="dialog"><div class="panel"><h3 style="font-size:20px">確定交卷？</h3><p style="margin-top:8px">${left ? `還有 <b>${left}</b> 題未作答，未作答以答錯計。` : "所有題目都已作答。"}</p><div class="row" style="margin-top:16px"><button class="btn pri" id="dok">交卷</button><button class="btn" id="dno">繼續作答</button></div></div></div>`;
+    $("#dok").onclick = () => { $("#dlg").innerHTML = ""; submitMock(); };
+    $("#dno").onclick = () => { $("#dlg").innerHTML = ""; };
+    return;
+  }
+  if (d.jump) { ev.preventDefault(); document.getElementById("q-" + d.jump)?.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+});
+app.addEventListener("change", ev => {
+  const t = ev.target;
+  if (t.closest("#pform")) updCount();
+  if (t.dataset.task) { if (t.checked) P.done[t.dataset.task] = 1; else delete P.done[t.dataset.task]; psave(); const open = [...app.querySelectorAll("details.wk")].map(x => x.open); render(); app.querySelectorAll("details.wk").forEach((x, i) => x.open = open[i]); }
+  if (t.dataset.pset) { P[t.dataset.pset] = t.checked; psave(); render(); }
+  if (t.dataset.goal !== undefined) { P.goal = +t.value; psave(); render(); }
+});
+app.addEventListener("keydown", ev => { if (ev.key === "Enter" && ev.target.dataset.addin) { ev.preventDefault(); app.querySelector(`[data-addc="${ev.target.dataset.addin}"]`).click(); } });
+app.addEventListener("submit", ev => {
+  if (ev.target.id === "xform") {
+    ev.preventDefault(); const f = ev.target;
+    const name = f.name.value.trim(), date = f.date.value, time = f.time.value, tent = f.tent.checked;
+    if (!name || !/^\d{4}-\d{2}-\d{2}$/.test(date)) { $("#xerr").textContent = "請填考試名稱和日期。"; return; }
+    if (xEdit) Object.assign(XS.find(x => x.id === xEdit), { name, date, time, tent });
+    else XS.push({ id: "x" + Date.now(), name, date, time, tent });
+    xsave(); xEdit = null; xFormOpen = false; render(); return;
+  }
+  if (ev.target.id !== "pform") return; ev.preventDefault();
+  const f = ev.target; const pool = pickPool(f); const n = +f.querySelector("[name=n]:checked").value;
+  if (!pool.length) { $("#pcount").textContent = "沒有符合條件的題目，請調整範圍。"; return; }
+  const r = f.querySelector("[name=r]:checked").value;
+  startSession(shuffle(pool).slice(0, n).map(q => q.id), `${prefSubj}題型練習`, r === "wrong");
+});
+app.addEventListener("input", ev => { if (ev.target.id === "sq") { sq = ev.target.value; $("#sres").innerHTML = searchResults(); } });
+render();
+})();
+</script>
+</body>
+</html>
